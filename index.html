@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loirinha Exclusive 🇧🇷</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN DARK & HOT --- */
+        :root {
+            --neon-pink: #ff0066; /* Rosa mais intenso */
+            --neon-green: #25D366; /* Verde Zap */
+            --bg-color: #050505;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at top center, #360018 0%, #000000 70%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* --- FOTO DE PERFIL COM STATUS --- */
+        .profile-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        .profile-pic {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--neon-pink);
+            box-shadow: 0 0 25px rgba(255, 0, 102, 0.6);
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--neon-green);
+            color: black;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 2px 10px;
+            border-radius: 10px;
+            border: 2px solid #000;
+            animation: pulse-green 2s infinite;
+        }
+
+        h1 {
+            font-weight: 900;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        p.subtitle {
+            color: #ddd;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        /* --- O BOTÃO MÁGICO DO WHATSAPP --- */
+        .btn-zap-giant {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background: linear-gradient(135deg, #25D366 0%, #108576 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            animation: pulse-shadow 2s infinite;
+        }
+
+        .btn-zap-giant span.cta-big {
+            font-weight: 900;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .btn-zap-giant span.cta-small {
+            font-size: 0.8rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .btn-zap-giant i {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        /* --- GALERIA PROVOCANTE (BLUR) --- */
+        .gallery-title {
+            color: var(--neon-pink);
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .gallery-card {
+            position: relative;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+            background: #111;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* O SEGREDO: Blur para obrigar a clicar */
+            filter: blur(3px) brightness(0.6);
+            transition: 0.3s;
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 2rem;
+            text-shadow: 0 2px 5px black;
+            z-index: 2;
+        }
+
+        .label-blur {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.7);
+            color: var(--neon-pink);
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 8px;
+            text-transform: uppercase;
+        }
+
+        /* --- TEXTO PERSUASIVO --- */
+        .persuasion-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--neon-pink);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .persuasion-box p {
+            font-size: 0.9rem;
+            color: #eee;
+            margin-bottom: 10px;
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes pulse-green { 0% {box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);} 70% {box-shadow: 0 0 0 5px rgba(37, 211, 102, 0);} 100% {box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);} }
+        @keyframes pulse-shadow { 0% {transform: scale(1);} 50% {transform: scale(1.02);} 100% {transform: scale(1);} }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="profile-wrapper">
+            <img src="foto-perfil.jpeg" alt="Loirinha" class="profile-pic">
+            <div class="status-badge">ONLINE AGORA</div>
+        </div>
+
+        <h1>A Sua Loirinha 😈</h1>
+        <p class="subtitle">
+            Cansou do básico? Vem pro meu mundo secreto ver sua loirinha sub15.<br>
+            Conteúdos amadores com tio, primo, reais e sem frescura.
+        </p>
+
+        <a href="https://wa.me/5553981038924?text=oii%20gatinha%2C%20poderia%20me%20mandar%20sua%20tabela%3F%20quero%20comprar%20seus%20conteudos%20%F0%9F%98%88%F0%9F%94%A5" class="btn-zap-giant">
+            <i class="fab fa-whatsapp"></i>
+            <span class="cta-big">PEDIR TABELA NO PV</span>
+            <span class="cta-small">Respondo rapidinho (Clique aqui)</span>
+        </a>
+
+        <div class="gallery-title">
+            <i class="fas fa-fire"></i> O que você vai ver <i class="fas fa-fire"></i>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="foto1.jpeg" alt="Privado">
+                <i class="fas fa-lock lock-icon"></i>
+                <div class="label-blur">No Banho</div>
+            </div>
+            <div class="gallery-card">
+                <img src="foto2.jpeg" alt="Privado">
+                <i class="fas fa-play lock-icon" style="font-size: 1.5rem;"></i>
+                <div class="label-blur">Vídeo Vazado</div>
+            </div>
+            <div class="gallery-card">
+                <img src="foto3.jpeg" alt="Privado">
+                <i class="fas fa-lock lock-icon"></i>
+                <div class="label-blur">Lingerie</div>
+            </div>
+            <div class="gallery-card">
+                <img src="foto4.jpeg" alt="Privado">
+                <i class="fas fa-camera lock-icon"></i>
+                <div class="label-blur">Pack Completo</div>
+            </div>
+        </div>
+
+        <div class="persuasion-box">
+            <p>🚫 <b>Sem mensalidade chata.</b> Você paga só pelo que quiser ver.</p>
+            <p>✅ <b>Atendimento direto comigo.</b> Nada de robô.</p>
+            <p>🤫 <b>Sigilo total no PIX.</b></p>
+        </div>
+
+        <a href="https://wa.me/5553981038924?text=oii%20gatinha%2C%20poderia%20me%20mandar%20sua%20tabela%3F%20quero%20comprar%20seus%20conteudos%20%F0%9F%98%88%F0%9F%94%A5" class="btn-zap-giant" style="margin-bottom: 10px;">
+            <span class="cta-big">QUERO VER TUDO</span>
+        </a>
+
+        <div style="font-size: 0.7rem; color: #555; margin-top: 10px;">
+            Acesso apenas para maiores de 18 anos.
+        </div>
+
+    </div>
+
+</body>
+</html>
